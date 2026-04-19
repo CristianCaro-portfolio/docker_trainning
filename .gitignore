@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+._*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Node
+node_modules/
+
+# Docker overrides (keep docker-compose.yml, ignore local overrides)
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# Secrets
+credentials.json
+*.pem
+*.key
