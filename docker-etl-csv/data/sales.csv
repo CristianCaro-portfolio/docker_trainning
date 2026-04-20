@@ -1,0 +1,11 @@
+order_id,customer_name,product,quantity,unit_price,order_date
+1001,Maria Gomez,Laptop Pro 14,1,1899.99,2026-03-12
+1002,Juan Perez,Wireless Mouse,3,24.50,2026-03-12
+1003,Ana Torres,USB-C Hub,2,39.00,2026-03-13
+1004,Luis Ramirez,Mechanical Keyboard,1,129.99,2026-03-13
+1005,Maria Gomez,Monitor 27in,1,349.00,2026-03-14
+1006,Carlos Diaz,Webcam HD,1,79.99,2026-03-14
+1007,Sofia Lopez,Laptop Pro 14,2,1899.99,2026-03-15
+1008,Juan Perez,USB-C Hub,1,39.00,2026-03-15
+1009,Diego Morales,Standing Desk,1,459.00,2026-03-16
+1010,Ana Torres,Wireless Mouse,2,24.50,2026-03-16

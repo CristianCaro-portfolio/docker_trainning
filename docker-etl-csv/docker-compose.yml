@@ -1,0 +1,43 @@
+services:
+  # ──────────────────────────────────────────────
+  # Servicio 1: Postgres (base de datos)
+  # ──────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: etl_postgres
+    environment:
+      POSTGRES_DB: sales_db
+      POSTGRES_USER: etl_user
+      POSTGRES_PASSWORD: etl_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etl_user -d sales_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ──────────────────────────────────────────────
+  # Servicio 2: ETL (tu script Python)
+  # ──────────────────────────────────────────────
+  etl:
+    build: .
+    image: etl-csv:v1
+    container_name: etl_job
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: sales_db
+      DB_USER: etl_user
+      DB_PASSWORD: etl_password
+      CSV_PATH: /app/data/sales.csv
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  postgres_data:
